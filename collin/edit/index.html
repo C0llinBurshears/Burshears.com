@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Edit · Collin Burshears</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bp:#0d3b66;--bp2:#0a3157;--line:rgba(220,236,255,.18);--line2:rgba(220,236,255,.38);--ink:#eef5ff;--soft:#c3d6ee;--muted:#8fb0d4;--hi:#ffd166;--ok:#7ee0b0;--bad:#ff8a8a;
+  --sans:"IBM Plex Sans Condensed",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;background:var(--bp);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;background-attachment:fixed}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 120px}
+a{color:var(--hi)}
+h1{font-size:34px;text-transform:uppercase;margin:0 0 4px;letter-spacing:.01em}
+.sub{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:26px}
+.card{border:1px solid var(--line2);background:rgba(10,49,87,.85);padding:22px;margin:0 0 18px}
+.card h2{margin:0 0 14px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--hi);font-weight:500}
+label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 5px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:#082a4b;border:1px solid var(--line2);padding:9px 11px;border-radius:0}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--hi)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{font-family:var(--mono);font-size:13px;cursor:pointer;padding:9px 14px;border:1px solid var(--hi);background:transparent;color:var(--hi)}
+button:hover{background:var(--hi);color:var(--bp2)}
+button.pri{background:var(--hi);color:var(--bp2);font-weight:600}
+button.pri:hover{filter:brightness(1.08)}
+button.sm{font-size:11px;padding:4px 8px;border-color:var(--line2);color:var(--soft)}
+button.sm:hover{background:transparent;border-color:var(--hi);color:var(--hi)}
+button.del:hover{border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.item{border:1px dashed var(--line2);padding:14px;margin:10px 0;position:relative}
+.item .tools{display:flex;gap:6px;justify-content:flex-end;margin-bottom:-4px}
+.str{display:flex;gap:6px;align-items:flex-start;margin:6px 0}
+.str textarea,.str input{flex:1}
+.str textarea{min-height:60px}
+.msg{font-family:var(--mono);font-size:13px;margin-top:12px;min-height:1.2em}
+.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(8,42,75,.97);border-top:1px solid var(--line2);padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
+.bar .msg{margin:0}
+.hidden{display:none!important}
+ol.steps{padding-left:20px;color:var(--soft)}ol.steps li{margin:6px 0}
+code{font-family:var(--mono);font-size:13px;background:#082a4b;padding:1px 5px}
+.lock{max-width:420px;margin:12vh auto 0}
+.note{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../" style="font-family:var(--mono);font-size:13px;text-decoration:none">← back to the page</a>
+
+  <!-- 1. Unlock -->
+  <div id="v-lock" class="lock hidden">
+    <h1>Edit site</h1>
+    <div class="sub">burshears.com/collin</div>
+    <div class="card">
+      <form id="f-lock">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" required autofocus>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="pri" type="submit">Unlock</button></div>
+        <div class="msg" id="m-lock"></div>
+      </form>
+    </div>
+    <p class="note">Forgot it or the GitHub key expired? <a href="#" id="go-setup">Run setup again</a>.</p>
+  </div>
+
+  <!-- 2. First-time setup -->
+  <div id="v-setup" class="hidden">
+    <h1>Set up editing</h1>
+    <div class="sub">One time · about 3 minutes</div>
+    <div class="card">
+      <h2>Step 1 — Make a GitHub key</h2>
+      <ol class="steps">
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token</a> (signed in as C0llinBurshears).</li>
+        <li>Name it <code>burshears editor</code>. Pick an expiration (1 year is fine).</li>
+        <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> → <code>Burshears.com</code>.</li>
+        <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>. Leave everything else alone.</li>
+        <li>Click <b>Generate token</b> and copy it.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Step 2 — Lock it with your password</h2>
+      <form id="f-setup">
+        <label for="tok">GitHub key (starts with github_pat_)</label>
+        <input id="tok" type="password" autocomplete="off" spellcheck="false" required>
+        <div class="row">
+          <div><label for="np1">New password (12+ characters)</label><input id="np1" type="password" autocomplete="new-password" minlength="12" required></div>
+          <div><label for="np2">Type it again</label><input id="np2" type="password" autocomplete="new-password" minlength="12" required></div>
+        </div>
+        <p class="note">The key is encrypted with this password in your browser and only the scrambled version is saved to the repo. Use a long phrase you'll remember — like four random words.</p>
+        <button class="pri" type="submit">Encrypt &amp; save</button>
+        <div class="msg" id="m-setup"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Editor -->
+  <div id="v-edit" class="hidden">
+    <h1>Edit site</h1>
+    <div class="sub">Changes go live about a minute after you save.</div>
+    <div id="form"></div>
+  </div>
+</div>
+
+<div class="bar hidden" id="bar">
+  <button class="pri" id="save">Save &amp; publish</button>
+  <button id="lockbtn">Lock</button>
+  <span class="msg" id="m-save"></span>
+</div>
+
+<script>
+const REPO = "C0llinBurshears/Burshears.com", BRANCH = "main";
+const CONTENT = "collin/content.json", KEYFILE = "collin/edit/key.json";
+const API = `https://api.github.com/repos/${REPO}/contents/`;
+const ITER = 600000;
+
+const $ = id => document.getElementById(id);
+const show = v => ["v-lock","v-setup","v-edit"].forEach(x => $(x).classList.toggle("hidden", x !== v));
+const msg = (id, t, kind) => { const m = $(id); m.textContent = t; m.className = "msg" + (kind ? " " + kind : ""); };
+
+// ---- base64 / utf-8 helpers
+const b64 = buf => { let s = ""; new Uint8Array(buf).forEach(b => s += String.fromCharCode(b)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0));
+const utf8b64 = str => b64(new TextEncoder().encode(str));
+const b64utf8 = s => new TextDecoder().decode(unb64(s));
+
+// ---- crypto: PBKDF2-SHA256 -> AES-GCM-256
+async function deriveKey(pw, salt, iter) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function encryptToken(token, pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(pw, salt, ITER);
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(token));
+  return { v: 1, kdf: "PBKDF2-SHA256", iter: ITER, salt: b64(salt), iv: b64(iv), ct: b64(ct) };
+}
+async function decryptToken(blob, pw) {
+  const key = await deriveKey(pw, unb64(blob.salt), blob.iter);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(blob.iv) }, key, unb64(blob.ct));
+  return new TextDecoder().decode(pt);
+}
+
+// ---- GitHub
+let TOKEN = null;
+async function gh(path, opts = {}, token = TOKEN) {
+  const r = await fetch(API + path + (opts.method ? "" : `?ref=${BRANCH}&t=${Date.now()}`), {
+    ...opts, headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${token}`, ...(opts.body ? { "Content-Type": "application/json" } : {}) }
+  });
+  if (!r.ok) { const e = new Error((await r.json().catch(() => ({}))).message || r.statusText); e.status = r.status; throw e; }
+  return r.json();
+}
+async function getFile(path, token) { const j = await gh(path, {}, token); return { text: b64utf8(j.content), sha: j.sha }; }
+async function putFile(path, text, sha, message, token) {
+  return gh(path, { method: "PUT", body: JSON.stringify({ message, content: utf8b64(text), branch: BRANCH, ...(sha ? { sha } : {}) }) }, token);
+}
+
+// ---- start: is there a key file yet?
+let KEYBLOB = null;
+(async () => {
+  try {
+    const r = await fetch("key.json?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) { KEYBLOB = await r.json(); show("v-lock"); $("pw").focus(); }
+    else show("v-setup");
+  } catch { show("v-setup"); }
+})();
+$("go-setup").onclick = e => { e.preventDefault(); show("v-setup"); };
+
+// ---- setup
+$("f-setup").onsubmit = async e => {
+  e.preventDefault();
+  const tok = $("tok").value.trim(), p1 = $("np1").value, p2 = $("np2").value;
+  if (p1 !== p2) return msg("m-setup", "The two passwords don't match.", "err");
+  if (p1.length < 12) return msg("m-setup", "Use at least 12 characters.", "err");
+  msg("m-setup", "Checking the key with GitHub…");
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}`, { headers: { "Authorization": `Bearer ${tok}`, "Accept": "application/vnd.github+json" } });
+    if (!r.ok) throw new Error("GitHub didn't accept that key, or it can't see Burshears.com.");
+    const info = await r.json();
+    if (info.permissions && !info.permissions.push) throw new Error("That key can read but not write. Set Contents to Read and write.");
+    msg("m-setup", "Encrypting…");
+    const blob = await encryptToken(tok, p1);
+    let sha = null; try { sha = (await gh(KEYFILE, {}, tok)).sha; } catch (err) { if (err.status !== 404) throw err; }
+    await putFile(KEYFILE, JSON.stringify(blob, null, 2) + "\n", sha, "Update encrypted editor key", tok);
+    $("tok").value = $("np1").value = $("np2").value = "";
+    KEYBLOB = blob; TOKEN = tok;
+    msg("m-setup", "Saved. Opening the editor…", "ok");
+    await openEditor();
+  } catch (err) { msg("m-setup", err.message, "err"); }
+};
+
+// ---- unlock
+$("f-lock").onsubmit = async e => {
+  e.preventDefault();
+  msg("m-lock", "Unlocking…");
+  try { TOKEN = await decryptToken(KEYBLOB, $("pw").value); }
+  catch { await new Promise(r => setTimeout(r, 800)); return msg("m-lock", "Wrong password.", "err"); }
+  $("pw").value = "";
+  try { await openEditor(); }
+  catch (err) { TOKEN = null; msg("m-lock", err.status === 401 ? "The GitHub key expired or was revoked. Run setup again." : err.message, "err"); }
+};
+
+// ---- editor
+let DATA = null, SHA = null, DIRTY = false;
+async function openEditor() {
+  const f = await getFile(CONTENT);
+  DATA = JSON.parse(f.text); SHA = f.sha;
+  draw(); show("v-edit"); $("bar").classList.remove("hidden"); DIRTY = false; msg("m-save", "");
+}
+const touch = () => { DIRTY = true; msg("m-save", "Unsaved changes"); };
+
+function field(obj, key, label, multi) {
+  const w = document.createElement("div");
+  const l = document.createElement("label"); l.textContent = label;
+  const i = document.createElement(multi ? "textarea" : "input");
+  i.value = obj[key] ?? ""; i.oninput = () => { obj[key] = i.value; touch(); };
+  w.append(l, i); return w;
+}
+function btn(text, fn, cls = "sm") { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.onclick = fn; return b; }
+function card(title, ...kids) { const c = document.createElement("div"); c.className = "card"; const h = document.createElement("h2"); h.textContent = title; c.append(h, ...kids); return c; }
+function moveTools(arr, i) {
+  const t = document.createElement("div"); t.className = "tools";
+  t.append(btn("↑", () => { if (i > 0) { [arr[i-1], arr[i]] = [arr[i], arr[i-1]]; touch(); draw(); } }),
+           btn("↓", () => { if (i < arr.length - 1) { [arr[i+1], arr[i]] = [arr[i], arr[i+1]]; touch(); draw(); } }),
+           btn("Delete", () => { if (confirm("Delete this item?")) { arr.splice(i, 1); touch(); draw(); } }, "sm del"));
+  return t;
+}
+function strList(arr, multi, addLabel) {
+  const box = document.createElement("div");
+  arr.forEach((v, i) => {
+    const r = document.createElement("div"); r.className = "str";
+    const inp = document.createElement(multi ? "textarea" : "input"); inp.value = v;
+    inp.oninput = () => { arr[i] = inp.value; touch(); };
+    const t = moveTools(arr, i); t.style.margin = "0"; r.append(inp, t); box.append(r);
+  });
+  box.append(btn(addLabel, () => { arr.push(""); touch(); draw(); }));
+  return box;
+}
+function objList(arr, fields, titleKey, addLabel, blank) {
+  const box = document.createElement("div");
+  arr.forEach((o, i) => {
+    const it = document.createElement("div"); it.className = "item";
+    it.append(moveTools(arr, i));
+    const pairs = fields.filter(f => !f[2]);
+    for (let k = 0; k < pairs.length; k += 2) {
+      const row = document.createElement("div"); row.className = "row";
+      row.append(field(o, pairs[k][0], pairs[k][1]));
+      if (pairs[k+1]) row.append(field(o, pairs[k+1][0], pairs[k+1][1]));
+      it.append(row);
+    }
+    fields.filter(f => f[2]).forEach(f => it.append(field(o, f[0], f[1], true)));
+    box.append(it);
+  });
+  box.append(btn(addLabel, () => { arr.push({ ...blank }); touch(); draw(); }));
+  return box;
+}
+
+function draw() {
+  const d = DATA; ["about","now","projects","trajectory","interests"].forEach(k => d[k] = d[k] || []);
+  const top = document.createElement("div");
+  const r1 = document.createElement("div"); r1.className = "row"; r1.append(field(d,"name","Name"), field(d,"label","Label above name"));
+  const r2 = document.createElement("div"); r2.className = "row"; r2.append(field(d,"role","Line under name"), field(d,"location","Location"));
+  const r3 = document.createElement("div"); r3.className = "row"; r3.append(field(d,"status","Status"), field(d,"currentBuild","Current build"));
+  top.append(r1, r2, field(d,"tagline","Tagline",true), r3);
+
+  const P = [["name","Name"],["category","Category"],["status","Status (Idea, Building, Prototype…)"],["started","Started"],["github","GitHub link"],["live","Live link"],["summary","Card summary",true],["details","Detail page text (optional)",true]];
+  const T = [["when","When"],["title","Title"],["body","Description",true]];
+
+  $("form").replaceChildren(
+    card("Header", top),
+    card("About — paragraphs", strList(d.about, true, "+ Paragraph")),
+    card("Currently", strList(d.now, false, "+ Item"), field(d,"availability","Availability line")),
+    card("Projects", objList(d.projects, P, "name", "+ Project", { name:"", category:"", status:"Idea", started:"", summary:"", details:"", github:"", live:"" })),
+    card("Trajectory", objList(d.trajectory, T, "title", "+ Stage", { when:"", title:"", body:"" })),
+    card("Interests", strList(d.interests, false, "+ Interest")),
+    card("Contact", field(d,"contactHeadline","Headline"), field(d,"contactBody","Text",true), (() => { const r = document.createElement("div"); r.className = "row"; r.append(field(d,"email","Email"), field(d,"github","GitHub profile link")); return r; })())
+  );
+}
+
+$("save").onclick = async () => {
+  if (!TOKEN) return;
+  $("save").disabled = true; msg("m-save", "Saving…");
+  try {
+    const clean = a => a.filter(x => typeof x === "string" ? x.trim() : Object.values(x).some(v => String(v).trim()));
+    ["about","now","interests","projects","trajectory"].forEach(k => DATA[k] = clean(DATA[k]));
+    DATA.updated = new Date().toLocaleDateString("en-CA");
+    const res = await putFile(CONTENT, JSON.stringify(DATA, null, 2) + "\n", SHA, "Edit site content");
+    SHA = res.content.sha; DIRTY = false; draw();
+    msg("m-save", "Published ✓ — live in about a minute.", "ok");
+  } catch (err) {
+    msg("m-save", err.status === 409 ? "The site changed somewhere else. Copy your edits, reload, and try again." : err.status === 401 ? "GitHub key expired. Run setup again." : "Save failed: " + err.message, "err");
+  } finally { $("save").disabled = false; }
+};
+$("lockbtn").onclick = () => { if (DIRTY && !confirm("You have unsaved changes. Lock anyway?")) return; location.reload(); };
+window.addEventListener("beforeunload", e => { if (DIRTY) { e.preventDefault(); e.returnValue = ""; } });
+</script>
+</body>
+</html>

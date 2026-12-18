@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · The Burshears Family</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e9;--card:#fffdf9;--ink:#1f1c18;--muted:#6f675c;--line:#e4dccf;--acc:#b5562b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;text-align:center}
+.code{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(90px,20vw,160px);line-height:.9;color:var(--acc)}
+h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(26px,5vw,38px);margin:14px 0 8px}
+p{color:var(--muted);margin:0 0 6px}
+.path{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);padding:3px 8px;border-radius:6px;word-break:break-all}
+.home{display:inline-block;margin:26px 0 22px;padding:12px 22px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+.home:hover{filter:brightness(1.07)}
+.people{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:560px}
+.people a{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;background:var(--card);border:1px solid var(--line);border-radius:999px;text-decoration:none;color:inherit;font-weight:500}
+.people a:hover{border-color:var(--acc)}
+.mono{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:14px;background:var(--c)}
+.hint{margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+  <div class="code">404</div>
+  <h1>That page isn't part of the family (yet).</h1>
+  <p>Nothing lives at <span class="path" id="path"></span></p>
+  <p class="hint" id="hint"></p>
+  <a class="home" href="/">Go to the Burshears homepage</a>
+  <div class="people">
+    <a href="/collin/" style="--c:#b5562b"><span class="mono">C</span>Collin</a>
+    <a href="/marie/" style="--c:#7a5a9e"><span class="mono">M</span>Marie</a>
+    <a href="/david/" style="--c:#2f6b8a"><span class="mono">D</span>David</a>
+    <a href="/caroline/" style="--c:#3e8a5f"><span class="mono">C</span>Caroline</a>
+    <a href="/bethany/" style="--c:#c0843a"><span class="mono">B</span>Bethany</a>
+  </div>
+<script>
+  const p = location.pathname;
+  document.getElementById("path").textContent = "burshears.com" + p;
+  // Suggest the closest family page for typos like /colin or /Caroline
+  const names = ["collin","marie","david","caroline","bethany"];
+  const first = (p.split("/")[1] || "").toLowerCase();
+  const dist = (a, b) => { const d = Array.from({length:a.length+1}, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; };
+  if (first) {
+    const best = names.map(n => [n, dist(first, n)]).sort((a, b) => a[1] - b[1])[0];
+    if (best[1] <= 2) document.getElementById("hint").innerHTML = `Did you mean <a href="/${best[0]}/" style="color:var(--acc);font-weight:600">burshears.com/${best[0]}</a>?`;
+  }
+</script>
+</body>
+</html>

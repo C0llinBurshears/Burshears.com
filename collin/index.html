@@ -116,7 +116,7 @@ dialog::backdrop{background:rgba(4,20,38,.75)}
 .btn:hover{background:var(--hi);color:var(--bp2)}
 
 /* trajectory */
-.traj{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-top:34px}
+.traj{position:relative;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:0;padding-top:34px}
 .traj::before{content:"";position:absolute;top:12px;left:0;right:0;height:2px;background:var(--ink)}
 .traj::after{content:"";position:absolute;top:6px;right:-2px;border:7px solid transparent;border-left:12px solid var(--ink)}
 .stage{position:relative;padding:0 18px 0 0}
@@ -166,16 +166,16 @@ footer a{color:var(--soft)}
     <div class="sheet">
       <span class="tick tl">DWG NO. CB-001</span>
       <span class="tick tr">SHEET 1 OF 1</span>
-      <div class="label">Aspiring aerospace engineer</div>
-      <h1>Collin<br>Burshears</h1>
-      <div class="role">FRC 4206 · Eagle Scout · Fort Worth, TX</div>
-      <p class="tag">I come up with and create projects — robots, simulators, local AI tools — and find a use for them.</p>
+      <div class="label" data-k="label"></div>
+      <h1 id="h-name"></h1>
+      <div class="role" data-k="role"></div>
+      <p class="tag" data-k="tagline"></p>
       <div class="dim"><span>|← NOW ———— 2033: STARSHIP →|</span></div>
       <div class="titleblock">
-        <div><b>Status</b><span><i class="status-dot"></i>Active</span></div>
-        <div><b>Current build</b><span>FRC robot simulator</span></div>
-        <div><b>Location</b><span>Fort Worth, TX</span></div>
-        <div><b>Rev</b><span>B · Dec 2026</span></div>
+        <div><b>Status</b><span><i class="status-dot"></i><span data-k="status"></span></span></div>
+        <div><b>Current build</b><span data-k="currentBuild"></span></div>
+        <div><b>Location</b><span data-k="location"></span></div>
+        <div><b>Rev</b><span id="rev"></span></div>
       </div>
     </div>
   </div>
@@ -183,20 +183,11 @@ footer a{color:var(--soft)}
   <section id="about">
     <div class="sec-head"><span class="no">01</span><h2>About</h2><span class="note">GENERAL NOTES</span></div>
     <div class="about">
-      <div>
-        <p>I'm Collin. I like taking ideas that seem too big and breaking them down until they're buildable — a competition robot that has to land exactly on the weight limit, a robot simulator that runs better than the one everyone already uses, or an AI assistant that lives entirely on my own computer.</p>
-        <p>On my projects I'm the idea-and-design person: I decide what something should do and how it should work, then build it with AI coding tools. Learning to code properly is next on my list.</p>
-        <p>Outside of engineering, I work on the business side of oil &amp; gas, helping review deal documents, leases and title on the sell side of asset sales. It taught me to read the fine print.</p>
-        <p>The long-term goal: study aerospace engineering, then work on Starship.</p>
-      </div>
+      <div id="about-text"></div>
       <aside class="panel">
         <h3>Currently</h3>
-        <ul>
-          <li>Building a faster, open alternative to MoSim for FRC teams</li>
-          <li>Running Homebase, my local AI planner</li>
-          <li>Planning for aerospace engineering at Colorado School of Mines</li>
-        </ul>
-        <div class="avail">● Open to mentors, internships &amp; robotics collabs</div>
+        <ul id="now"></ul>
+        <div class="avail">● <span data-k="availability"></span></div>
       </aside>
     </div>
   </section>
@@ -208,12 +199,7 @@ footer a{color:var(--soft)}
 
   <section id="trajectory">
     <div class="sec-head"><span class="no">03</span><h2>Trajectory</h2><span class="note">FLIGHT PATH</span></div>
-    <div class="traj">
-      <div class="stage now"><div class="when">NOW</div><h3>Filling Time</h3><p>FRC Team 4206, side projects and school.</p></div>
-      <div class="stage"><div class="when">2029 – 2033</div><h3>Aerospace Engineering</h3><p>Planning to study aerospace engineering at Colorado School of Mines.</p></div>
-      <div class="stage"><div class="when">2033</div><h3>SpaceX, NASA, Lockheed</h3><p>Building something that I'm proud of.</p></div>
-      <div class="stage"><div class="when">BEYOND</div><h3>Unsure</h3><p>Whatever I want to do.</p></div>
-    </div>
+    <div class="traj" id="traj"></div>
   </section>
 
   <section id="contact">
@@ -222,18 +208,13 @@ footer a{color:var(--soft)}
       <div>
         <div class="panel" style="padding-bottom:22px">
           <h3>Interests</h3>
-          <div class="tags">
-            <span>FRC 4206</span><span>Debate club</span><span>Boy Scouts (Eagle)</span><span>BBQ Club</span><span>Chess Club</span><span>Ambassador</span>
-          </div>
+          <div class="tags" id="tags"></div>
         </div>
       </div>
       <div class="contact">
-        <h3>Let's build something.</h3>
-        <p>I still have too much free time and would love to help with any projects.</p>
-        <div class="links">
-          <a class="btn" href="mailto:collin@burshears.com">collin@burshears.com</a>
-          <a class="btn" href="https://github.com/C0llinBurshears" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
+        <h3 data-k="contactHeadline"></h3>
+        <p data-k="contactBody"></p>
+        <div class="links" id="links"></div>
       </div>
     </div>
   </section>
@@ -243,7 +224,7 @@ footer a{color:var(--soft)}
 
 <footer>
   <div class="wrap">
-    <span>© Collin Burshears · Drawn in Fort Worth, TX</span>
+    <span>© Collin Burshears · Drawn in Fort Worth, TX · <a href="edit/" style="color:inherit">edit</a></span>
     <a href="../">Burshears family home →</a>
   </div>
 </footer>
@@ -260,54 +241,58 @@ footer a{color:var(--soft)}
 </dialog>
 
 <script>
-// Projects — to change these, just ask Claude.
-const PROJECTS = [
-  { name:"FRC Simulator", category:"Robotics", status:"Building", started:"",
-    summary:"A MoSim alternative in Rust: drop in your robot's CAD and it figures out the motors and mechanisms, with past fields, custom practice fields and any controller.",
-    details:"", github:"", live:"" },
-  { name:"Homebase", category:"AI", status:"Building", started:"",
-    summary:"A local AI planner that runs on my own PC: email triage, study guides from class work, calendar events and a daily briefing — no cloud AI.",
-    details:"", github:"", live:"" },
-  { name:"Islet", category:"Software", status:"Prototype", started:"",
-    summary:"A Dynamic Island–style notch for Windows, rebuilt in Rust to use as little RAM as possible.",
-    details:"A tiny notch for Windows 10/11 that drops down from the top of the screen into a grid of tiles. It's one ~2.5 MB exe with no installer: pure Win32 and a software renderer, so it sits at almost zero CPU when idle and trims its memory when it collapses. It runs Fenn plugins as-is, tiles can be resized and dragged into any layout, and it comes with its own widgets (battery, focus timer, notes, ping, weather, my paper-trading desk) plus MouseTrace, a mouse recorder with a playback viewer that flags cursor skips.",
-    github:"https://github.com/C0llinBurshears/Islet", live:"" },
-  { name:"RamScope", category:"Software", status:"Building", started:"",
-    summary:"A Rust task manager for Windows that shows every process — even the ones Task Manager hides — and rates whether each one is safe to end.",
-    details:"RamScope shows every process, including System, Registry, Memory Compression and Vmmem, with a bar that accounts for all your RAM — even memory owned by the kernel and drivers. Every process gets a Safe / Careful / Never rating with an explanation. One-click Optimize modes (Gaming, Work, CAD) free up RAM and set priorities and power plans, with Undo. It also has live performance graphs, a Health log that catches GPU crashes, USB drops and stutters (press Ctrl+Alt+G the moment something glitches), cache clearing, and can replace Task Manager on Ctrl+Shift+Esc.",
-    github:"https://github.com/C0llinBurshears/RamScope", live:"" },
-  { name:"Security Camera System", category:"Hardware", status:"Idea", started:"",
-    summary:"My own home security ecosystem: dome cameras with a 360° fisheye and a 48MP camera on a pan/tilt turret, all feeding one central Base by the router that does the processing — cameras hand off to each other, log repeat visitors and recognize known people.",
-    details:"", github:"", live:"" },
-];
-
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// All text lives in content.json — edit it at burshears.com/collin/edit
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const safeUrl = u => { u = String(u || "").trim(); if (!u) return ""; if (!/^[a-z]+:/i.test(u)) u = "https://" + u; return /^(https?:|mailto:)/i.test(u) ? u : ""; };
 const pn = i => "P/N CB-" + String(i + 1).padStart(3, "0");
-const grid = document.getElementById("grid");
-grid.innerHTML = PROJECTS.map((p, i) => `
-  <button class="part" type="button" data-i="${i}" aria-haspopup="dialog">
-    <span class="pn">${pn(i)}</span>
-    <h3>${esc(p.name)}</h3>
-    <p>${esc(p.summary)}</p>
-    <span class="meta"><span class="chip st">${esc(p.status)}</span><span class="chip">${esc(p.category)}</span><span class="open">DETAIL →</span></span>
-  </button>`).join("");
+let C = null;
+
+function render(c) {
+  C = c;
+  document.title = c.name || "Collin Burshears";
+  document.querySelectorAll("[data-k]").forEach(el => el.textContent = c[el.dataset.k] || "");
+  const parts = String(c.name || "").trim().split(/\s+/);
+  document.getElementById("h-name").innerHTML = parts.length > 1 ? esc(parts[0]) + "<br>" + esc(parts.slice(1).join(" ")) : esc(c.name);
+  const d = c.updated ? new Date(c.updated + "T12:00:00") : null;
+  document.getElementById("rev").textContent = d && !isNaN(d) ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—";
+  document.getElementById("about-text").innerHTML = (c.about || []).map(p => `<p>${esc(p)}</p>`).join("");
+  document.getElementById("now").innerHTML = (c.now || []).map(x => `<li>${esc(x)}</li>`).join("");
+  document.getElementById("grid").innerHTML = (c.projects || []).map((p, i) => `
+    <button class="part" type="button" data-i="${i}" aria-haspopup="dialog">
+      <span class="pn">${pn(i)}</span>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.summary)}</p>
+      <span class="meta">${p.status ? `<span class="chip st">${esc(p.status)}</span>` : ""}${p.category ? `<span class="chip">${esc(p.category)}</span>` : ""}<span class="open">DETAIL →</span></span>
+    </button>`).join("");
+  document.getElementById("traj").innerHTML = (c.trajectory || []).map((t, i) => `
+    <div class="stage${i === 0 ? " now" : ""}"><div class="when">${esc(t.when)}</div><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p></div>`).join("");
+  document.getElementById("traj").style.setProperty("--n", Math.max(1, (c.trajectory || []).length));
+  document.getElementById("tags").innerHTML = (c.interests || []).map(x => `<span>${esc(x)}</span>`).join("");
+  const links = [];
+  if (c.email) links.push(`<a class="btn" href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
+  if (safeUrl(c.github)) links.push(`<a class="btn" href="${esc(safeUrl(c.github))}" target="_blank" rel="noopener">GitHub ↗</a>`);
+  document.getElementById("links").innerHTML = links.join("");
+}
 
 const dlg = document.getElementById("dlg");
-grid.addEventListener("click", e => {
+document.getElementById("grid").addEventListener("click", e => {
   const b = e.target.closest(".part"); if (!b) return;
-  const i = +b.dataset.i, p = PROJECTS[i];
+  const i = +b.dataset.i, p = C.projects[i];
   document.getElementById("d-pn").textContent = pn(i);
   document.getElementById("d-title").textContent = p.name;
   document.getElementById("d-sum").textContent = p.details || p.summary;
   const rows = [["Status", p.status], ["Category", p.category], ["Started", p.started || "—"]];
   document.getElementById("d-spec").innerHTML = rows.map(([k, v]) => `<b>${k}</b><span>${esc(v)}</span>`).join("");
   const btns = [];
-  if (p.github) btns.push(`<a class="btn" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub ↗</a>`);
-  if (p.live) btns.push(`<a class="btn" href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>`);
+  if (safeUrl(p.github)) btns.push(`<a class="btn" href="${esc(safeUrl(p.github))}" target="_blank" rel="noopener">GitHub ↗</a>`);
+  if (safeUrl(p.live)) btns.push(`<a class="btn" href="${esc(safeUrl(p.live))}" target="_blank" rel="noopener">Live ↗</a>`);
   document.getElementById("d-btns").innerHTML = btns.join("") || `<span class="mono" style="font-size:12px;color:var(--muted)">Links coming soon.</span>`;
   dlg.showModal();
 });
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+fetch("content.json", { cache: "no-cache" }).then(r => r.json()).then(render)
+  .catch(() => { document.getElementById("about-text").innerHTML = "<p>Couldn't load this page's content. Try refreshing.</p>"; });
 </script>
 </body>
 </html>
