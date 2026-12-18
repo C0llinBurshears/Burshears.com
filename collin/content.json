@@ -30,7 +30,7 @@
       "live": ""
     },
     {
-      "name": "Security",
+      "name": "Security Camera System",
       "category": "AI, ",
       "status": "Building",
       "started": "Technically",
@@ -58,16 +58,6 @@
       "details": "RamScope shows every process, including System, Registry, Memory Compression and Vmmem, with a bar that accounts for all your RAM — even memory owned by the kernel and drivers. Every process gets a Safe / Careful / Never rating with an explanation. One-click Optimize modes (Gaming, Work, CAD) free up RAM and set priorities and power plans, with Undo. It also has live performance graphs, a Health log that catches GPU crashes, USB drops and stutters (press Ctrl+Alt+G the moment something glitches), cache clearing, and can replace Task Manager on Ctrl+Shift+Esc.",
       "github": "https://github.com/C0llinBurshears/RamScope",
       "live": ""
-    },
-    {
-      "name": "Security Camera System",
-      "category": "Hardware",
-      "status": "Idea",
-      "started": "",
-      "summary": "My own home security ecosystem: dome cameras with a 360° fisheye and a 48MP camera on a pan/tilt turret, all feeding one central Base by the router that does the processing — cameras hand off to each other, log repeat visitors and recognize known people.",
-      "details": "",
-      "github": "",
-      "live": ""
     }
   ],
   "trajectory": [
@@ -87,9 +77,9 @@
       "body": "Building something that I'm proud of."
     },
     {
-      "when": "Beyond",
-      "title": "Unsure",
-      "body": "Whatever I want to do."
+      "when": "Future",
+      "title": "Build my past ideas into creations ",
+      "body": "Basically whatever I want."
     }
   ],
   "interests": [
@@ -102,7 +92,7 @@
   ],
   "contactHeadline": "Let's build something.",
   "contactBody": "I still have too much free time and would love to help with any projects.",
-  "email": "collin@burshears.com",
+  "email": "c.burshears10@gmail.com",
   "github": "https://github.com/C0llinBurshears",
   "updated": "2026-12-17"
 }
