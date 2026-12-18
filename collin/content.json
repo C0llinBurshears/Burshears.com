@@ -5,36 +5,36 @@
   "tagline": "I come up with and create projects — robots, simulators, local AI tools — and find a use for them.",
   "location": "Fort Worth, TX",
   "status": "Active",
-  "currentBuild": "FRC robot simulator",
+  "currentBuild": "Security",
   "about": [
-    "I'm Collin. I like taking ideas that seem too big and breaking them down until they're buildable — a competition robot that has to land exactly on the weight limit, a robot simulator that runs better than the one everyone already uses, or an AI assistant that lives entirely on my own computer.",
-    "On my projects I'm the idea-and-design person: I decide what something should do and how it should work, then build it with AI coding tools. Learning to code properly is next on my list.",
-    "Outside of engineering, I work on the business side of oil & gas, helping review deal documents, leases and title on the sell side of asset sales. It taught me to read the fine print.",
-    "The long-term goal: study aerospace engineering, then work on Starship."
+    "I'm Collin. I like taking ideas and just forcing them to work, even if they're absurd ",
+    "On my projects I'm the idea and design person: I decide what something should do and how it should work, then build it with AI coding tools. Learning to code properly is next on my list.",
+    "Outside of engineering, I'm learning to build a business, reinventing commercial and personal security, giving individuals the ability to have the security of a casino. Its teaching me things that I will actually use.",
+    "The long-term goal: study aerospace engineering, work at top engineering firm."
   ],
   "now": [
     "Building a faster, open alternative to MoSim for FRC teams",
-    "Running Homebase, my local AI planner",
+    "Renewing personal and professional security",
     "Planning for aerospace engineering at Colorado School of Mines"
   ],
-  "availability": "Open to mentors, internships & robotics collabs",
+  "availability": "Still have enough time for new projects",
   "projects": [
     {
       "name": "FRC Simulator",
       "category": "Robotics",
-      "status": "Building",
-      "started": "",
+      "status": "Idea",
+      "started": "no",
       "summary": "A MoSim alternative in Rust: drop in your robot's CAD and it figures out the motors and mechanisms, with past fields, custom practice fields and any controller.",
       "details": "",
       "github": "",
       "live": ""
     },
     {
-      "name": "Homebase",
-      "category": "AI",
+      "name": "Security",
+      "category": "AI, ",
       "status": "Building",
-      "started": "",
-      "summary": "A local AI planner that runs on my own PC: email triage, study guides from class work, calendar events and a daily briefing — no cloud AI.",
+      "started": "Technically",
+      "summary": "It's a home security network of 360 and 48 MP cameras mounted on turrets that track people and cars. All the cameras feed one AI Base next to your router, which hands targets from camera to camera, logs who and what it sees, warns you about lingering people, repeat visitors and looping cars, and swaps descriptions and warnings with neighbouring Bases.",
       "details": "",
       "github": "",
       "live": ""
@@ -42,8 +42,8 @@
     {
       "name": "Islet",
       "category": "Software",
-      "status": "Prototype",
-      "started": "",
+      "status": "Finished",
+      "started": "Built",
       "summary": "A Dynamic Island–style notch for Windows, rebuilt in Rust to use as little RAM as possible.",
       "details": "A tiny notch for Windows 10/11 that drops down from the top of the screen into a grid of tiles. It's one ~2.5 MB exe with no installer: pure Win32 and a software renderer, so it sits at almost zero CPU when idle and trims its memory when it collapses. It runs Fenn plugins as-is, tiles can be resized and dragged into any layout, and it comes with its own widgets (battery, focus timer, notes, ping, weather, my paper-trading desk) plus MouseTrace, a mouse recorder with a playback viewer that flags cursor skips.",
       "github": "https://github.com/C0llinBurshears/Islet",
@@ -52,8 +52,8 @@
     {
       "name": "RamScope",
       "category": "Software",
-      "status": "Building",
-      "started": "",
+      "status": "Finished",
+      "started": "Built",
       "summary": "A Rust task manager for Windows that shows every process — even the ones Task Manager hides — and rates whether each one is safe to end.",
       "details": "RamScope shows every process, including System, Registry, Memory Compression and Vmmem, with a bar that accounts for all your RAM — even memory owned by the kernel and drivers. Every process gets a Safe / Careful / Never rating with an explanation. One-click Optimize modes (Gaming, Work, CAD) free up RAM and set priorities and power plans, with Undo. It also has live performance graphs, a Health log that catches GPU crashes, USB drops and stutters (press Ctrl+Alt+G the moment something glitches), cache clearing, and can replace Task Manager on Ctrl+Shift+Esc.",
       "github": "https://github.com/C0llinBurshears/RamScope",
@@ -104,5 +104,5 @@
   "contactBody": "I still have too much free time and would love to help with any projects.",
   "email": "collin@burshears.com",
   "github": "https://github.com/C0llinBurshears",
-  "updated": "2026-12-18"
+  "updated": "2026-12-17"
 }
